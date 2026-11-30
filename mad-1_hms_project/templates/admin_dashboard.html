@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+
+<h3>Doctors</h3>
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Username</th>
+        <th>Specialization</th>
+        <th>Actions</th>
+    </tr>
+    {% for d in doctors %}
+    <tr>
+        <td>{{ d.name }}</td>
+        <td>{{ d.username }}</td>
+        <td>{{ d.specialization or '-' }}</td>
+        <td>
+            <a href="{{ url_for('main.edit_dr', dr_id=d.id) }}">Edit</a> |
+            <a href="{{ url_for('main.delete_user', user_id=d.id) }}">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h3>Patients</h3>
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Username</th>
+        <th>Actions</th>
+    </tr>
+    {% for p in patients %}
+    <tr>
+        <td><a href="{{ url_for('main.pt_details', pt_id=p.id) }}">{{ p.name }}</a></td>
+        <td>{{ p.username }}</td>
+        <td>
+            <a href="{{ url_for('main.delete_user', user_id=p.id) }}">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h3>All Appointments</h3>
+<table>
+    <tr>
+        <th>Patient</th>
+        <th>Doctor</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Status</th>
+    </tr>
+    {% for a in appointments %}
+    <tr>
+        <td>{{ a.patient.name }}</td>
+        <td>{{ a.doctor.name }}</td>
+        <td>{{ a.appt_date }}</td>
+        <td>{{ a.appt_time }}</td>
+        <td>{{ a.status }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

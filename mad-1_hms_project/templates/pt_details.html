@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Patient Details</h2>
+<p><strong>Name:</strong> {{ patient.name }}</p>
+<p><strong>Username:</strong> {{ patient.username }}</p>
+
+<h3>Appointment History</h3>
+<table>
+    <tr>
+        <th>Doctor</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Status</th>
+        <th>Notes</th>
+    </tr>
+    {% for h in history %}
+    <tr>
+        <td>{{ h.doctor.name }}</td>
+        <td>{{ h.appt_date }}</td>
+        <td>{{ h.appt_time }}</td>
+        <td>{{ h.status }}</td>
+        <td>{{ h.notes or '-' }}</td>
+    </tr>
+    {% endfor %}
+</table>
+<br>
+<a href="{{ url_for('main.home') }}">Back to Dashboard</a>
+{% endblock %}

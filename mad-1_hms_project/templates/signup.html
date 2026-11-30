@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Sign Up</h2>
+<form method="POST">
+    <div>
+        <label>Full Name:</label><br>
+        <input type="text" name="name" required>
+    </div>
+    <div>
+        <label>Username:</label><br>
+        <input type="text" name="username" required>
+    </div>
+    <div>
+        <label>Password:</label><br>
+        <input type="password" name="password" required>
+    </div>
+    <div>
+        <label>Role:</label><br>
+        <select name="role">
+            <option value="patient">Patient</option>
+            <option value="doctor">Doctor</option>
+        </select>
+    </div>
+    <div>
+        <label>Specialization (if Doctor):</label><br>
+        <input type="text" name="specialization">
+    </div>
+    <button type="submit">Register</button>
+</form>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Doctor Dashboard</h2>
+
+<table>
+    <tr>
+        <th>Patient</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Status</th>
+        <th>Notes</th>
+        <th>Update</th>
+    </tr>
+    {% for a in appointments %}
+    <tr>
+        <td><a href="{{ url_for('main.pt_details', pt_id=a.patient_id) }}">{{ a.patient.name }}</a></td>
+        <td>{{ a.appt_date }}</td>
+        <td>{{ a.appt_time }}</td>
+        <td>{{ a.status }}</td>
+        <td>{{ a.notes or '-' }}</td>
+        <td>
+            <form method="POST" action="{{ url_for('main.update_status', appt_id=a.id) }}">
+                <select name="status">
+                    <option value="Booked" {% if a.status == 'Booked' %}selected{% endif %}>Booked</option>
+                    <option value="Completed" {% if a.status == 'Completed' %}selected{% endif %}>Completed</option>
+                    <option value="Cancelled" {% if a.status == 'Cancelled' %}selected{% endif %}>Cancelled</option>
+                </select>
+                <input type="text" name="notes" value="{{ a.notes or '' }}" placeholder="Doctor notes">
+                <button type="submit">Update</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

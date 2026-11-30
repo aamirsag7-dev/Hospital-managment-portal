@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Patient Dashboard</h2>
+<p><a href="{{ url_for('main.pt_history') }}">View Full History</a></p>
+
+<h3>Book Appointment</h3>
+<form method="POST">
+    <div>
+        <label>Doctor:</label><br>
+        <select name="doctor_id" required>
+            {% for d in doctors %}
+                <option value="{{ d.id }}">{{ d.name }} ({{ d.specialization or 'General' }})</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div>
+        <label>Date:</label><br>
+        <input type="date" name="appt_date" required>
+    </div>
+    <div>
+        <label>Time:</label><br>
+        <input type="time" name="appt_time" required>
+    </div>
+    <div>
+        <label>Reason / Notes:</label><br>
+        <input type="text" name="notes">
+    </div>
+    <button type="submit">Book Appointment</button>
+</form>
+
+<h3>Your Appointments</h3>
+<table>
+    <tr>
+        <th>Doctor</th>
+        <th>Specialization</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+    {% for a in appointments %}
+    <tr>
+        <td>{{ a.doctor.name }}</td>
+        <td>{{ a.doctor.specialization or '-' }}</td>
+        <td>{{ a.appt_date }}</td>
+        <td>{{ a.appt_time }}</td>
+        <td>{{ a.status }}</td>
+        <td>
+            {% if a.status == 'Booked' %}
+                <a href="{{ url_for('main.cancel_appt', appt_id=a.id) }}">Cancel</a>
+            {% else %}
+                -
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
